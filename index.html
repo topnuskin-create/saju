@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>청월 사주 · 사주팔자 무료 풀이 | CHEONGWOL SAJU</title>
+<meta name="description" content="생년월일시로 사주 원국 8글자와 오행 균형을 무료로 풀어 봅니다. 십성·십이운성, 일주별 성격과 기질, 2026년 병오년 운세, 오늘의 일진과 궁합까지 한 번에 확인하세요.">
+<meta name="keywords" content="사주, 사주팔자, 무료 사주, 만세력, 사주풀이, 오행, 일주, 2026 운세, 병오년, 궁합, 오늘의 일진">
+<meta name="theme-color" content="#0a1226">
+<meta name="color-scheme" content="dark">
+<meta name="format-detection" content="telephone=no">
+<meta property="og:type" content="website">
+<meta property="og:title" content="청월 사주 · 사주팔자 무료 풀이">
+<meta property="og:description" content="음양오행 팔자로 읽는 나의 기운. 8글자 원국과 오행 균형, 일주 풀이, 2026년 운세를 무료로 확인하세요.">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://topnuskin-create.github.io/saju/">
+<meta property="og:image" content="https://topnuskin-create.github.io/saju/assets/hero-saju.webp">
+<meta property="og:image:width" content="1493">
+<meta property="og:image:height" content="640">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://topnuskin-create.github.io/saju/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a1226'/%3E%3Cpath d='M20.5 6.5a9.5 9.5 0 1 0 5 16.8A8 8 0 0 1 20.5 6.5z' fill='%23d9b25f'/%3E%3Ccircle cx='23.5' cy='10' r='1.6' fill='%23f2e2b6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Noto+Serif+KR:wght@500;600;700;900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- 배경 장식 -->
+<div class="ambient" aria-hidden="true">
+  <span class="ambient-glow ambient-glow-a"></span>
+  <span class="ambient-glow ambient-glow-b"></span>
+  <span class="ambient-grain"></span>
+</div>
+
+<header class="site-header">
+  <a class="brand" href="./" aria-label="청월 사주 홈">
+    <span class="brand-mark" aria-hidden="true">☾</span>
+    <span class="brand-text">
+      <strong>청월 사주</strong>
+      <small>CHEONGWOL SAJU</small>
+    </span>
+  </a>
+  <div class="header-actions">
+    <button class="ghost-btn" id="guideBtn" type="button">사용 안내</button>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ═════════════════════ 1. 입력(인트로) 화면 ═════════════════════ -->
+  <section class="screen is-active" id="screenIntro" aria-labelledby="introTitle">
+
+    <!-- 히어로 배너 -->
+    <div class="hero">
+      <div class="hero-frame">
+        <img class="hero-art" src="assets/hero-saju.webp" alt="" aria-hidden="true"
+             decoding="async" fetchpriority="high" draggable="false" width="1493" height="640">
+        <span class="hero-veil" aria-hidden="true"></span>
+        <span class="hero-glow" aria-hidden="true"></span>
+        <div class="hero-inner">
+          <div class="salon-crest" aria-hidden="true"><span class="crest-glyph">☾</span><span class="crest-line"></span><span class="crest-dot">✦</span><span class="crest-line"></span><span class="crest-glyph">☽</span></div>
+          <p class="eyebrow">음양오행 팔자(八字)로 읽는 나의 기운</p>
+          <h1 id="introTitle">하늘의 기운,<br>타고난 팔자를 풀다</h1>
+          <p class="lede">
+            생년월일시로 사주 원국 8글자와 오행의 균형을 계산하고,<br>
+            타고난 기질과 2026년 병오년의 흐름을 읽어 드립니다.
+          </p>
+        </div>
+      </div>
+      <!-- 낙관(인장) 장식 -->
+      <div class="hero-seal" aria-hidden="true"><span>靑</span><span>月</span><span>四</span><span>柱</span></div>
+    </div>
+
+    <!-- 사주 입력 폼 -->
+    <form class="saju-form card-gold" id="sajuForm" autocomplete="off" novalidate>
+      <div class="form-head">
+        <h2><span aria-hidden="true">✧</span> 사주 명식 보기</h2>
+        <p>입력한 정보는 서버로 전송되지 않고 이 브라우저 안에서만 계산됩니다.</p>
+      </div>
+
+      <div class="field-grid">
+        <label class="field" for="nameInput">
+          <span class="field-label">이름 <em>(선택)</em></span>
+          <input id="nameInput" name="name" type="text" maxlength="20" placeholder="예) 철길" autocomplete="off" enterkeyhint="done">
+        </label>
+        <div class="field">
+          <span class="field-label" id="genderLabel">성별</span>
+          <div class="seg" id="genderSeg" role="radiogroup" aria-labelledby="genderLabel">
+            <button type="button" class="seg-btn is-active" data-gender="male" role="radio" aria-checked="true">남성</button>
+            <button type="button" class="seg-btn" data-gender="female" role="radio" aria-checked="false">여성</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="field-label" id="calLabel">생년월일</span>
+        <div class="seg seg-cal" id="calSeg" role="radiogroup" aria-labelledby="calLabel">
+          <button type="button" class="seg-btn is-active" data-cal="solar" role="radio" aria-checked="true">양력</button>
+          <button type="button" class="seg-btn" data-cal="lunar" role="radio" aria-checked="false">음력</button>
+        </div>
+        <div class="date-row">
+          <div class="select-wrap">
+            <select id="yearSel" aria-label="태어난 해"></select>
+            <span class="sel-suffix">년</span>
+          </div>
+          <div class="select-wrap">
+            <select id="monthSel" aria-label="태어난 달"></select>
+            <span class="sel-suffix">월</span>
+          </div>
+          <div class="select-wrap">
+            <select id="daySel" aria-label="태어난 날"></select>
+            <span class="sel-suffix">일</span>
+          </div>
+        </div>
+        <label class="leap-check" id="leapWrap" hidden>
+          <input type="checkbox" id="leapChk">
+          <span>윤달(閏月)입니다</span>
+        </label>
+        <p class="field-hint" id="dateHint">양력 1940년 ~ 2030년 · 음력은 한국천문연구원 기준으로 변환합니다</p>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="hourSel">출생시간</label>
+        <div class="select-wrap select-full">
+          <select id="hourSel" aria-label="출생시간"></select>
+          <span class="sel-caret" aria-hidden="true">▾</span>
+        </div>
+        <p class="field-hint">시간을 모르면 ‘시간 모름’을 고르세요. 시주를 뺀 6글자로 풀이합니다.</p>
+      </div>
+
+      <p class="form-error" id="formError" role="alert" hidden></p>
+
+      <button class="gold-btn form-submit" id="submitBtn" type="submit">
+        <span class="btn-glyph" aria-hidden="true">☾</span>
+        <span>사주 풀이 보기</span>
+      </button>
+    </form>
+
+    <!-- 광고 자리: config.js 의 coupangPartners.slots 에 'intro-top' 이 있으면 쿠팡 파트너스 배너가 여기에 붙습니다 -->
+    <div class="ad-slot" data-slot="intro-top"></div>
+
+    <!-- 특징 안내 -->
+    <ul class="feature-strip" aria-label="제공 항목">
+      <li><span class="feature-icon" aria-hidden="true">八字</span><strong>원국 8글자</strong><small>천간·지지 · 십성 · 십이운성</small></li>
+      <li><span class="feature-icon" aria-hidden="true">五行</span><strong>오행 균형</strong><small>부족·과다 오행 보완 팁</small></li>
+      <li><span class="feature-icon" aria-hidden="true">丙午</span><strong>2026 운세</strong><small>총운 · 재물 · 직업 · 연애 · 건강</small></li>
+    </ul>
+
+    <div class="affiliate-slot" data-affiliate></div>
+  </section>
+
+  <!-- ═════════════════════ 2. 결과 화면 ═════════════════════ -->
+  <section class="screen" id="screenResult" aria-labelledby="resultTitle" hidden>
+
+    <div class="result-head">
+      <p class="pill" id="resultPill">2026 병오년 운세</p>
+      <h2 id="resultTitle">사주명식</h2>
+      <p class="result-birth" id="resultBirth"></p>
+      <button class="ghost-btn small" id="editBtn" type="button">↺ 다시 입력</button>
+    </div>
+
+    <!-- ① 사주 원국 8글자 -->
+    <section class="chart-card card-gold" id="chartSection" aria-labelledby="chartTitle">
+      <h3 class="section-title" id="chartTitle"><span aria-hidden="true">✧</span> 사주 원국 8글자</h3>
+      <p class="section-sub" id="chartSub"></p>
+      <div class="pillar-table" id="pillarTable"></div>
+      <div class="chart-legend" aria-hidden="true">
+        <span class="lg lg-mok">목 木</span><span class="lg lg-hwa">화 火</span><span class="lg lg-to">토 土</span><span class="lg lg-geum">금 金</span><span class="lg lg-su">수 水</span>
+      </div>
+      <p class="chart-note" id="chartNote"></p>
+    </section>
+
+    <!-- ② 오행 균형 -->
+    <section class="ohaeng-card card-gold" id="ohaengSection" aria-labelledby="ohaengTitle">
+      <h3 class="section-title" id="ohaengTitle"><span aria-hidden="true">✧</span> 오행(五行) 균형</h3>
+      <p class="section-sub" id="ohaengSub"></p>
+      <div class="ohaeng-bars" id="ohaengBars"></div>
+      <div class="ohaeng-summary" id="ohaengSummary"></div>
+      <div class="ohaeng-tip" id="ohaengTip"></div>
+    </section>
+
+    <!-- ③ 일간 · 일주 풀이 -->
+    <section class="master-section" id="masterSection" aria-labelledby="masterTitle">
+      <h3 class="section-title outside" id="masterTitle"><span aria-hidden="true">✧</span> 일간과 일주 — 타고난 성격과 기질</h3>
+      <article class="master-card card-gold" id="ganCard"></article>
+      <article class="master-card card-gold ilju" id="iljuCard"></article>
+    </section>
+
+    <!-- ④ 종합 운세 -->
+    <section class="fortune-section" id="fortuneSection" aria-labelledby="fortuneTitle">
+      <div class="fortune-head">
+        <p class="pill" id="fortunePill">2026 병오(丙午)년</p>
+        <h3 class="section-title outside" id="fortuneTitle"><span aria-hidden="true">✧</span> 종합 운세 풀이</h3>
+      </div>
+      <p class="fortune-intro" id="fortuneIntro"></p>
+      <div class="fortune-grid" id="fortuneGrid"></div>
+    </section>
+
+    <div class="ad-slot" data-slot="result-mid"></div>
+
+    <!-- ⑤ 오늘의 일진 · 궁합 -->
+    <section class="extra-card card-gold" id="extraSection" aria-label="오늘의 일진과 궁합">
+      <div class="tab-head" role="tablist" aria-label="더 알아보기">
+        <button class="tab-btn is-active" id="tabBtnIljin" type="button" role="tab" aria-selected="true" aria-controls="tabIljin" data-tab="iljin">오늘의 일진</button>
+        <button class="tab-btn" id="tabBtnGunghap" type="button" role="tab" aria-selected="false" aria-controls="tabGunghap" data-tab="gunghap">궁합 보기</button>
+      </div>
+
+      <div class="tab-panel" id="tabIljin" role="tabpanel" aria-labelledby="tabBtnIljin">
+        <div id="iljinBody"></div>
+      </div>
+
+      <div class="tab-panel" id="tabGunghap" role="tabpanel" aria-labelledby="tabBtnGunghap" hidden>
+        <p class="tab-desc">상대방의 생년월일(양력)을 넣으면 두 사람의 일간·일주·오행을 견주어 간단한 궁합을 봅니다.</p>
+        <div class="gunghap-form">
+          <label class="field" for="partnerName">
+            <span class="field-label">상대 이름 <em>(선택)</em></span>
+            <input id="partnerName" type="text" maxlength="20" placeholder="예) 봄" autocomplete="off">
+          </label>
+          <label class="field" for="partnerDate">
+            <span class="field-label">상대 생년월일 <em>(양력)</em></span>
+            <input id="partnerDate" type="date" min="1940-01-01" max="2030-12-31" value="1990-01-01">
+          </label>
+          <button class="gold-btn" id="gunghapBtn" type="button">궁합 보기</button>
+        </div>
+        <p class="form-error" id="gunghapError" role="alert" hidden></p>
+        <div id="gunghapResult" hidden></div>
+      </div>
+    </section>
+
+    <!-- ⑥ 결과 공유하기 -->
+    <section class="share-panel" id="sharePanel" aria-labelledby="sharePanelTitle">
+      <div class="share-panel-head">
+        <span class="share-panel-icon" aria-hidden="true">📜</span>
+        <div class="share-panel-copy">
+          <h3 id="sharePanelTitle">이 사주 풀이를 나누어 보세요</h3>
+          <p class="share-panel-sub">내 사주 요약을 카톡이나 SNS에 건네보세요</p>
+        </div>
+      </div>
+      <div class="share-actions">
+        <button class="gold-btn share-btn-main" id="shareBtn" type="button">📲 내 사주 결과 공유하기</button>
+        <button class="ghost-btn share-btn-copy" id="copyBtn" type="button">🔗 결과 문구 · 링크 복사</button>
+      </div>
+      <div class="share-panel-foot">
+        <button class="link-btn share-restart" id="restartBtn" type="button">↺ 처음으로 돌아가기</button>
+      </div>
+    </section>
+
+    <!-- 광고 자리: 쿠팡 파트너스 'result-bottom' -->
+    <div class="ad-slot" data-slot="result-bottom"></div>
+    <div class="affiliate-slot" data-affiliate></div>
+
+    <!-- 1:1 심층 상담 CTA -->
+    <article class="cta-card" id="ctaCard" hidden>
+      <h3 id="ctaTitle">1:1 심층 사주 상담이 필요하신가요?</h3>
+      <p id="ctaDesc"></p>
+      <button class="gold-btn" id="ctaBtn" type="button">자세히 보기</button>
+    </article>
+
+    <p class="disclaimer">
+      사주 풀이는 자기 성찰과 즐거움을 위한 콘텐츠입니다. 의료·법률·투자·건강 등 중요한 결정의 근거로 삼지 마세요.
+      입력한 정보는 서버에 저장되지 않습니다.
+    </p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p>© <span id="year">2026</span> 청월 사주 · 음양오행 사주팔자 풀이</p>
+  <p class="footer-links"><button type="button" id="guideBtn2" class="link-btn">사용 안내 및 개인정보</button></p>
+</footer>
+
+<!-- 결과 계산 연출 -->
+<div class="ritual" id="ritual" hidden aria-hidden="true">
+  <div class="ritual-ring"><span class="ritual-glyph">☾</span></div>
+  <p>팔자의 기운을 펼치는 중…</p>
+</div>
+
+<!-- 모달 -->
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-panel">
+    <button class="modal-close" id="modalClose" type="button" aria-label="닫기">✕</button>
+    <h2 id="modalTitle"></h2>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<!-- 토스트 -->
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<noscript>
+  <p style="padding:24px;text-align:center">이 서비스는 자바스크립트가 필요합니다. 브라우저 설정에서 자바스크립트를 켜 주세요.</p>
+</noscript>
+
+<script src="config.js"></script>
+<script src="saju-tables.js"></script>
+<script src="saju-engine.js"></script>
+<script src="data-saju.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
